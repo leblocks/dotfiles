@@ -15,10 +15,30 @@ from the headache of managing different sets of scripts, making development more
 
 ## TODOs
 * make sure that none of commands requires admin (except package installations)
+* update docker scripts to work with new bootstrap
+
+## Bootstrap powershell
+
+* windows
+```pwsh
+REM If winget is not there:
+REM Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
+
+winget install --id Microsoft.Powershell --source winget
+```
+
+* linux (see [https://getshell.pw/](https://getshell.pw/))
+    * with curl
+    ```sh
+    curl -fsSL https://getshell.pw/sh | sh
+    ```
+
+    * with wget
+    ```sh
+    wget -qO- https://getshell.pw/sh | sh
+    ```
 
 ## Repository structure
-
-* _bootstrap/_ - scripts to bootstrap powershell on various environments
 
 * _packages/_ - list of tools to install and how to configure them
     * _packages.json_ - list of packages to install
