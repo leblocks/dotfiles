@@ -25,12 +25,25 @@ vim.api.nvim_create_user_command('BufCopyPathFull', function()
     vim.notify('copied to clipboard ' .. path)
 end, {})
 
-
 vim.api.nvim_create_user_command('HopcsharpInitDatabase', function()
-    require('hopcsharp').init_database()
+    require('hopcsharp').__init_database()
+    vim.wait(600000, function()
+        return vim.g.hopcsharp_processing == false
+    end)
 end, {})
 
 vim.api.nvim_create_user_command('HopcsharpIncrementalInitDatabase', function()
+    require('hopcsharp').init_database(true)
+    vim.wait(600000, function()
+        return vim.g.hopcsharp_processing == false
+    end)
+end, {})
+
+vim.api.nvim_create_user_command('HopcsharpInitDatabaseAsync', function()
+    require('hopcsharp').init_database()
+end, {})
+
+vim.api.nvim_create_user_command('HopcsharpIncrementalInitDatabaseAsync', function()
     require('hopcsharp').init_database(true)
 end, {})
 
@@ -114,8 +127,12 @@ vim.api.nvim_create_user_command('TabJump', function()
     end
     vim.ui.select(tabs, {
         prompt = 'Jump to tab:',
-        format_item = function(item) return item.label end,
+        format_item = function(item)
+            return item.label
+        end,
     }, function(choice)
-        if choice then vim.cmd(choice.index .. 'tabnext') end
+        if choice then
+            vim.cmd(choice.index .. 'tabnext')
+        end
     end)
 end, {})
