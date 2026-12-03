@@ -34,11 +34,6 @@ function env { Get-ChildItem env: }
 function top { btm -b }
 function guid { (New-Guid).ToString() }
 
-function qn([string] $note) {
-    $path = Join-Path $HOME repos zettelkasten "add-quick-note.ps1"
-    . $path $note
-}
-
 function touch([string] $Path) {
     if (Test-Path -Path $Path) {
         (Get-Item $Path).LastWriteTime = Get-Date
@@ -47,24 +42,8 @@ function touch([string] $Path) {
     }
 }
 
-function fpush ([string] $FileExtension) {
-    if ([String]::IsNullOrEmpty($FileExtension)) {
-        Push-Location $(fzf | Split-Path -Parent | Resolve-Path)
-    } else {
-        Push-Location $(fd -e $FileExtension | fzf | Split-Path -Parent | Resolve-Path)
-    }
-}
-
 function cf {
     Push-Location $(fd --type directory --max-depth 2 | fzf)
-}
-
-function fpush ([string] $FileExtension) {
-    if ([String]::IsNullOrEmpty($FileExtension)) {
-        Push-Location $(fzf | Split-Path -Parent | Resolve-Path)
-    } else {
-        Push-Location $(fd -e $FileExtension | fzf | Split-Path -Parent | Resolve-Path)
-    }
 }
 
 function Git-RemoveBranch {
