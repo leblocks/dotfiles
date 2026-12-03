@@ -1,3 +1,5 @@
+param([Parameter(Mandatory = $True)][ValidateSet("archlinux")][string]$Image)
+
 . $(Join-Path $PSScriptRoot .. utils.ps1)
 
 $newLine = [System.Environment]::NewLine
@@ -15,7 +17,8 @@ $commandToInvoke = @(
     "--env TERM=xterm-256color",
     "--env DOTFILES_DEBUG=true",
     "--network=host",
-    "sashag1990/dotfiles:7.6.0 pwsh -NoLogo -NoExit"
+    "$Image`:latest",
+    "/bin/bash -c `"pacman -Syu --noconfirm git nodejs npm python3 && curl -fsSL https://getshell.pw/sh | bash && ~/pwsh/current/pwsh -NoLogo -NoExit`""
 )
 
 Write-Message "invoking $(Join-String -InputObject $commandToInvoke -Separator $newLine)"
