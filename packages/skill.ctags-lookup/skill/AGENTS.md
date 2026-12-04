@@ -1,48 +1,50 @@
 # ctags-lookup
 
-**ALWAYS prefer this tool over grep/ripgrep when looking up where a symbol (class, method, field, etc.) is defined.** It is ~35x faster than grepping source files and returns only definitions — not usages, comments, or string literals.
+Quick reference for the `ctags-lookup` skill. See [SKILL.md](SKILL.md) for full documentation, options, and `tags` generation guidance.
 
-Fast symbol lookup in Universal Ctags `tags` files using ripgrep + jq.
+## Prerequisites
 
-## Quick Start
-
-Requires `rg` (ripgrep) and `jq` on PATH, plus a tags file generated with:
-```
-ctags -R --fields=+lKn --extras=+f -o tags .
-```
+- `rg` (ripgrep) and `jq` on `PATH`
+- **Universal Ctags** (`ctags --version` -> `Universal Ctags`) on `PATH` when generating/refreshing `tags`
 
 ## Commands
 
-```bash
-# Exact name lookup
-./scripts/lookup.sh --name "SymbolName"
+Run from the target repository root using the installed skill directory `<skill-dir>`:
 
-# Specify tags file location
-./scripts/lookup.sh --tags-file "/path/to/tags" --name "MyClass"
+```bash
+# Exact lookup (searches ./tags up to .git root)
+bash "<skill-dir>/scripts/lookup.sh" --name "SymbolName"
+
+# Auto-generate ./tags if missing, then look up
+bash "<skill-dir>/scripts/lookup.sh" --generate --name "SymbolName"
+
+# Force refresh stale tags (with or without --name)
+bash "<skill-dir>/scripts/lookup.sh" --regenerate
+
+# Prefix / case-insensitive / kind / limit
+bash "<skill-dir>/scripts/lookup.sh" --name "GetUser" --prefix -i --kind method --limit 20
 ```
 
 On Windows (CMD):
+
 ```cmd
-scripts\lookup.cmd --name "SymbolName"
-scripts\lookup.cmd --tags-file "C:\path\to\tags" --name "MyClass"
+"<skill-dir>\scripts\lookup.cmd" --name "SymbolName"
+"<skill-dir>\scripts\lookup.cmd" --generate --name "SymbolName"
+"<skill-dir>\scripts\lookup.cmd" --regenerate
 ```
 
 ## Output
 
-JSON array of objects with: `Name`, `Kind`, `File`, `Line`, `Scope`. Empty results return `[]`.
+JSON array of objects with: `Name`, `Kind`, `File`, `Line`, `Scope`, `Language`. Empty results return `[]`.
 
-## When to Use (instead of grep)
+## Usage Guidance
 
-Use this skill as your **first choice** whenever you need to:
-- Find where a symbol is defined (class, method, field, property, interface, enum)
-- Jump to a symbol's source location by name
-- Determine what kind of symbol something is (class vs method vs field)
-- Navigate unfamiliar code by resolving definitions
-
-**Do NOT fall back to grep/ripgrep for symbol definition lookups** when a `tags` file is available. Grep searches all text (usages, comments, strings) and is slower. This tool searches only definitions and returns structured data.
+- **Use first** for finding where a named symbol (class, method, function, field, struct, etc.) is defined.
+- **Refresh with `--regenerate`** if files were edited since `tags` was built.
+- **Fall back to `rg`/`grep`** for usages/references, arbitrary text/regex inside code, languages not indexed by `ctags`, or when `ctags` is unavailable and no `tags` file exists.
 
 ## Architecture
 
-- `scripts/parse-ctags.jq` — jq filter that parses tab-delimited ctags output into JSON objects.
-- `scripts/lookup.sh` — Bash entry point. Builds rg pattern, pipes to jq.
-- `scripts/lookup.cmd` — Windows CMD entry point. Same interface.
+- `scripts/parse-ctags.jq` — jq filter that parses tab-delimited Universal Ctags lines into JSON objects and applies name/prefix/case/kind/limit filters.
+- `scripts/lookup.sh` — Bash entry point (`--help` for all flags).
+- `scripts/lookup.cmd` — Windows CMD entry point (matching CLI interface).
