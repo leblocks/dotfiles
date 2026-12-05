@@ -97,22 +97,20 @@ vim.api.nvim_create_user_command('VimPackExplore', function()
     vim.pack.update(nil, { offline = true })
 end, {})
 
-vim.api.nvim_create_user_command('TreetagsInitAsync', function()
-    require('treetags').init_database()
-end, {})
-
 vim.api.nvim_create_user_command('TreetagsInit', function()
-    require('treetags').init_database()
-    vim.wait(600000, function()
-        return vim.g.treetags_processing == false
-    end)
-end, {})
+    local is_headless = #vim.api.nvim_list_uis() == 0
 
-vim.api.nvim_create_user_command('TreetagsInitIncremental', function()
+    if is_headless then
+        vim.g.treetags_debug_level = vim.log.levels.DEBUG
+    end
+
     require('treetags').init_database({ incremental = true })
-    vim.wait(600000, function()
-        return vim.g.treetags_processing == false
-    end)
+
+    if is_headless then
+        vim.wait(600000, function()
+            return vim.g.treetags_processing == false
+        end)
+    end
 end, {})
 
 vim.api.nvim_create_user_command('TabJump', function()
