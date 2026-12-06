@@ -104,13 +104,17 @@ vim.api.nvim_create_user_command('TreetagsInit', function()
         vim.g.treetags_debug_level = vim.log.levels.DEBUG
     end
 
-    require('treetags').init_database({ incremental = true })
+    require('treetags').init_database({ incremental = true, extensions = { 'cs', 'js', 'ps1', 'lua' } })
 
     if is_headless then
         vim.wait(600000, function()
             return vim.g.treetags_processing == false
         end)
     end
+end, {})
+
+vim.api.nvim_create_user_command('TreetagsDrop', function()
+    require('treetags.database').__drop_db()
 end, {})
 
 vim.api.nvim_create_user_command('TabJump', function()

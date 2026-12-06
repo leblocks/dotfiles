@@ -1,6 +1,5 @@
 vim.pack.add({ 'https://github.com/ibhagwan/fzf-lua' })
 vim.pack.add({ 'https://github.com/kkharji/sqlite.lua' })
-vim.pack.add({ 'https://github.com/leblocks/hopcsharp.nvim' })
 vim.pack.add({ 'https://github.com/leblocks/toggle.nvim' })
 vim.pack.add({ 'https://github.com/leblocks/treetags.nvim' })
 vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })

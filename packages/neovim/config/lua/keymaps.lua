@@ -143,13 +143,6 @@ map('n', '<Leader>bb', ':ls<CR>:b<Space>', opts)
 -- (4)genda, used to be agenda, now bookmarks
 map('n', '<Leader>4', ':BookmarkList<CR>', opts)
 
--- (h)opcsharp
-vim.keymap.set({ 'n' }, '<Leader>hh', require('plugins.hopcsharp').hopcsharp_menu, opts)
-vim.keymap.set({ 'n' }, '<Leader>hd', require('hopcsharp').hop_to_definition, opts)
-vim.keymap.set({ 'n' }, '<Leader>hi', require('hopcsharp').hop_to_implementation, opts)
-vim.keymap.set({ 'n' }, '<Leader>hr', require('hopcsharp').hop_to_reference, opts)
-vim.keymap.set({ 'n' }, '<Leader>ht', require('hopcsharp').get_type_hierarchy, opts)
-
 -- (t)reetags
 vim.keymap.set({ 'n' }, '<Leader>tt', require('treetags').get_pickers('fzf').treetags_all, opts)
 vim.keymap.set({ 'n' }, '<Leader>tw', require('treetags').get_pickers('fzf').treetags_cword, opts)
