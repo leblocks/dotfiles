@@ -13,6 +13,7 @@
         "jqlang.jq",
         "junegunn.fzf",
         "koalaman.shellcheck",
+        "marlocarlo.psmux",
         "sharkdp.bat",
         "sharkdp.fd",
         "tree-sitter.tree-sitter-cli",
