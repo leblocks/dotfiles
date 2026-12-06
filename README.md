@@ -15,7 +15,6 @@ from the headache of managing different sets of scripts, making development more
 
 ## TODOs
 * make sure that none of commands requires admin (except package installations)
-* update docker scripts to work with new bootstrap
 * support fedora (dnf?)
 
 ## Bootstrap powershell
