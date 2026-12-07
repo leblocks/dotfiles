@@ -121,15 +121,6 @@ register_lsp_keybindings('roslyn_ls', { 'cs' })
 -- tabs
 map('n', '\\\\', ':TabJump<CR>', opts)
 
--- terminal
-map('n', '<Leader>00', ':Terminal<CR>', opts)
-map('n', '<Leader>0v', ':VTerminal<CR>', opts)
-map('n', '<Leader>0x', ':STerminal<CR>', opts)
-map('n', '<Leader>0t', ':TTerminal<CR>', opts)
-map('n', '<Leader>l0', ':SelectTerminal<CR>', opts)
-map('n', '<Leader>0D', ':CloseTerminals<CR>', opts)
-map('t', '<Esc><Esc>', [[<C-\><C-n>]], opts)
-
 -- netrw (vinegar)
 map('n', '<Leader>11', ':Explore<CR>', opts)
 map('n', '<Leader>1v', ':Vexplore<CR>', opts)
