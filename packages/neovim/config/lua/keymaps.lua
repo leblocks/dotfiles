@@ -122,6 +122,7 @@ register_lsp_keybindings('roslyn_ls', { 'cs' })
 map('n', '\\\\', ':TabJump<CR>', opts)
 
 -- netrw (vinegar)
+map('n', '-', ':Explore<CR>', opts) -- fixing directory script, netrw forever!
 map('n', '<Leader>11', ':Explore<CR>', opts)
 map('n', '<Leader>1v', ':Vexplore<CR>', opts)
 map('n', '<Leader>1x', ':Sexplore<CR>', opts)
