@@ -33,6 +33,10 @@ vim.api.nvim_create_user_command('VimPackExplore', function()
     vim.pack.update(nil, { offline = true })
 end, {})
 
+vim.api.nvim_create_user_command('TreetagsDrop', function()
+    require('treetags.database').__drop_db()
+end, {})
+
 vim.api.nvim_create_user_command('TreetagsInit', function()
     local is_headless = #vim.api.nvim_list_uis() == 0
 
@@ -40,7 +44,7 @@ vim.api.nvim_create_user_command('TreetagsInit', function()
         vim.g.treetags_debug_level = vim.log.levels.DEBUG
     end
 
-    require('treetags').init_database({ extensions = { 'cs', 'js', 'ps1', 'lua' } })
+    require('treetags').init_database({ incremental = true, extensions = { 'cs', 'js', 'ps1', 'lua' } })
 
     if is_headless then
         vim.wait(600000, function()
