@@ -58,6 +58,10 @@ function Git-CheckoutBranch { git checkout $((git branch | fzf).Trim()) }
 function Git-CopyBranchName { Set-Clipboard $((git branch | fzf).Trim()) }
 function Git-NewBranch([string] $BranchName) { git checkout -b $BranchName }
 
+function Neovim-Update {
+    nvim --headless -c ":VimPackUpdate" -c ":write" -c ":qall"
+}
+
 <#
     ENVIRONMENT VARIABLES LOAD
 #>
