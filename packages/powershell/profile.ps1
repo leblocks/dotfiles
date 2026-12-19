@@ -46,6 +46,10 @@ function cf {
     Push-Location $(fd --type directory --max-depth 2 | fzf)
 }
 
+function ef {
+    & (Resolve-Path $(fd --type file --max-depth 2 | fzf)).Path
+}
+
 function Git-RemoveBranch {
     (git branch | fzf -m) -split "\s+" | Where-Object { $_ -ne "" }
         | ForEach-Object {
